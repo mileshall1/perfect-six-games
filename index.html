@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08070d" />
+  <meta name="description" content="Draft five Marvel and DC icons. Survive a seven-issue multiverse crisis." />
+  <meta property="og:title" content="CRISIS DRAFT" />
+  <meta property="og:description" content="Assemble five icons. Save everything." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%2308070d%22/><text x=%2250%22 y=%2275%22 text-anchor=%22middle%22 font-size=%2280%22 fill=%22%23ff3d8d%22>!</text></svg>" />
+  <title>CRISIS DRAFT — Superhero Team Game</title>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>[hidden]{display:none!important}body:not(.game-active) #restartCrisis{display:none!important}.hub-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:760px;margin:26px auto 38px}.hub-steps span{padding:11px;border:1px solid var(--line);font-size:7px;letter-spacing:1.5px;color:var(--muted);background:#0e0d14}.hub-steps b{color:var(--cyan);margin-right:7px}.card-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:13px}.card-meta span{border:1px solid var(--line);padding:5px 7px;font-size:6px;color:var(--muted);letter-spacing:1px}.game-card:hover .card-meta span{border-color:#4b4656;color:var(--ink)}@media(max-width:650px){.hub-steps{grid-template-columns:repeat(2,1fr);margin-bottom:25px}}</style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="wordmark" id="homeBtn" aria-label="All games"><span>DRAFT</span><b>!</b></button>
+    <div class="top-stats"><span>HI-SCORE</span><strong id="highScore">000000</strong></div>
+    <button class="icon-btn" id="restartCrisis" aria-label="Restart Crisis Draft" hidden>↻ RESTART</button>
+    <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">SOUND ON</button>
+    <button class="icon-btn help" id="helpBtn" aria-label="How to play">?</button>
+  </header>
+
+  <main>
+    <section class="hub-view" id="hubView">
+      <div class="hub-copy">
+        <p class="eyebrow">TWO MINUTE DRAFT GAMES</p>
+        <h1>PICK A WORLD.<br><em>BUILD A WINNER.</em></h1>
+        <p>Four fast draft challenges. Make a few hard choices, build your lineup, and generate a complete run.</p>
+      </div>
+      <div class="hub-steps"><span><b>01</b>CHOOSE A GAME</span><span><b>02</b>DRAFT YOUR TEAM</span><span><b>03</b>PLAY THE RUN</span><span><b>04</b>CHASE A BEST SCORE</span></div>
+      <div class="game-grid">
+        <button class="game-card crisis-card" id="playCrisis">
+          <span class="card-number">01</span><span class="live-pill">PLAYABLE</span>
+          <div class="card-art"><b>CRISIS</b><i>!</i></div>
+          <div class="card-copy"><small>MARVEL × DC × IMAGE</small><h2>CRISIS DRAFT</h2><p>Choose a universe, recruit five heroes, and survive a villain campaign built for that world.</p><div class="card-meta"><span>5 HEROES</span><span>7 ISSUES</span><span>2 MIN</span></div><span class="card-cta">PLAY NOW →</span></div>
+        </button>
+        <a class="game-card drop-card" href="drop-five.html">
+          <span class="card-number">02</span><span class="live-pill new">NEW</span>
+          <div class="card-art"><b>DROP</b><i>5</i></div>
+          <div class="card-copy"><small>OG FORTNITE LOADOUT</small><h2>DROP FIVE</h2><p>Pick a Chapter 1 landing spot, draft five OG items, and generate your projected placement.</p><div class="card-meta"><span>1 DROP</span><span>5 ITEMS</span><span>90 SEC</span></div><span class="card-cta">PLAY NOW →</span></div>
+        </a>
+        <a class="game-card madness-card" href="march-madness.html">
+          <span class="card-number">03</span><span class="live-pill new">NEW</span>
+          <div class="card-art"><b>PERFECT</b><i>6</i></div>
+          <div class="card-copy"><small>MEN'S MARCH MADNESS</small><h2>PERFECT SIX</h2><p>Spin an exact season and conference, draft five college stars and a coach, then survive the bracket.</p><div class="card-meta"><span>5 PLAYERS</span><span>1 COACH</span><span>6 GAMES</span></div><span class="card-cta">PLAY NOW →</span></div>
+        </a>
+        <a class="game-card football-card" href="college-football.html">
+          <span class="card-number">04</span><span class="live-pill new">NEW</span>
+          <div class="card-art"><b>SATURDAY</b><i>6</i></div>
+          <div class="card-copy"><small>COLLEGE FOOTBALL PLAYOFF</small><h2>SATURDAY SIX</h2><p>Build a position-legal offense, choose a team defense and coach, then enter the 12-team CFP.</p><div class="card-meta"><span>5 SLOTS</span><span>1 COACH</span><span>12-TEAM CFP</span></div><span class="card-cta">PLAY NOW →</span></div>
+        </a>
+      </div>
+      <footer class="hub-footer"><span>NO LOGIN</span><span>FREE DATA</span><span>MOBILE READY</span></footer>
+    </section>
+
+    <section class="hero" id="setupView" hidden>
+      <div class="gamebar"><button id="backToHub">← ALL GAMES</button><div><span>CRISIS DRAFT</span><small>MARVEL × DC TEAM BUILDER</small></div><b>01</b></div>
+      <div class="game-intro">
+      <p class="eyebrow">MULTIVERSE CROSSOVER EVENT / EARTH-82</p>
+      <h1>ASSEMBLE FIVE.<br><em>SAVE EVERYTHING.</em></h1>
+      <p class="lede">Draft five Marvel and DC icons, burn your limited redraws wisely, then survive a seven-issue multiverse crisis.</p>
+
+      <div class="progress-dots" aria-label="Game steps"><span class="active">01 RECRUIT</span><i></i><span>02 ASSEMBLE</span><i></i><span>03 CRISIS</span></div>
+      </div>
+
+      <section class="draft-panel">
+        <div class="panel-head">
+          <div><span class="kicker">STEP 1 · BUILD YOUR TEAM</span><h2>CHOOSE FIVE CHARACTERS</h2><p>Recruit this character or redraw for someone new.</p></div>
+          <div class="credits"><span>REDRAWS</span><strong id="continues">03</strong></div>
+        </div>
+
+        <div class="universe-picker" aria-label="Choose a universe">
+          <span>UNIVERSE</span>
+          <button class="universe-option active" data-universe="all"><b>ALL</b><small>CROSSOVER</small></button>
+          <button class="universe-option" data-universe="marvel"><b>MARVEL</b><small>COMICS</small></button>
+          <button class="universe-option" data-universe="dc"><b>DC</b><small>COMICS</small></button>
+          <button class="universe-option" data-universe="invincible"><b>INVINCIBLE</b><small>IMAGE</small></button>
+          <button class="universe-option" data-universe="the-boys"><b>THE BOYS</b><small>VUGHT</small></button>
+        </div>
+
+        <div class="difficulty-row"><span>DIFFICULTY</span><div class="difficulty" aria-label="Choose difficulty">
+          <button class="difficulty-option active" data-difficulty="story"><span>STORY</span><b>FORGIVING</b><small>+10 team power</small></button>
+          <button class="difficulty-option" data-difficulty="heroic"><span>HEROIC</span><b>BALANCED</b><small>Standard crisis</small></button>
+          <button class="difficulty-option" data-difficulty="legendary"><span>LEGENDARY</span><b>BRUTAL</b><small>+10 threat power</small></button>
+        </div></div>
+
+        <div class="draft-workspace">
+          <div class="draft-choice">
+            <div class="candidate" id="candidate">
+              <div class="screen-glow"></div>
+              <div class="loading-card" id="loadingCard"><span class="pixel-loader"></span><strong>OPENING THE MULTIVERSE...</strong><small>CONTACTING SUPERHERO API</small></div>
+              <img id="candidateImg" alt="" hidden />
+              <div class="character-placeholder" id="candidatePlaceholder" hidden><span id="placeholderInitials"></span><small id="placeholderUniverse"></small></div>
+              <div class="candidate-info" id="candidateInfo" hidden>
+                <span id="candidateSeries">—</span>
+                <h3 id="candidateName">—</h3>
+                <div class="stats" id="candidateStats"></div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-ghost" id="rerollBtn" disabled><span>↻</span> SHOW SOMEONE ELSE</button>
+              <button class="btn btn-primary" id="recruitBtn" disabled>ADD TO TEAM <span>→</span></button>
+            </div>
+            <p class="microcopy" id="draftHint">Scanning the multiverse...</p>
+          </div>
+
+          <aside class="team-sidebar">
+            <div class="squad-head"><div><span>YOUR TEAM</span><small>Click a character to remove them</small></div><strong id="squadCount">0 / 5</strong></div>
+            <div class="squad" id="squad"></div>
+            <div class="team-readout" id="teamReadout">
+              <div><span>TEAM RATING</span><strong id="teamRating">—</strong></div>
+              <div><span>MARVEL + DC BONUS</span><strong id="synergyRating">—</strong></div>
+              <p id="teamAdvice">Add your first character to start building the team.</p>
+            </div>
+            <div class="mission-box"><span>NEXT STEP</span><b>Complete all five slots</b><p>Then take your team through seven escalating threats.</p></div>
+            <button class="btn btn-launch" id="launchBtn" disabled>TEAM INCOMPLETE · 0/5</button>
+          </aside>
+        </div>
+      </section>
+    </section>
+
+    <section class="battle-view" id="battleView" hidden>
+      <div class="battle-header">
+        <div><p class="eyebrow">CRISIS EVENT / <span id="stageLabel">ISSUE 01</span></p><h2 id="bossName">CITY UNDER SIEGE</h2></div>
+        <div class="lives"><span>SQUAD HP</span><strong id="teamHp">100</strong></div>
+      </div>
+      <div class="issue-track" id="issueTrack" aria-label="Crisis progress"></div>
+      <div class="battle-screen" id="battleScreen">
+        <div class="arena-grid"></div>
+        <div class="fighters" id="fighters"></div>
+        <div class="boss">
+          <span class="boss-icon" id="bossIcon">👾</span>
+          <div><strong class="villain-name" id="villainName">UNKNOWN ENEMY</strong><small id="bossGenre">STREET LEVEL</small><strong id="bossPower">THREAT 45</strong></div>
+        </div>
+        <div class="versus">VS</div>
+      </div>
+      <div class="battle-log" id="battleLog"><span>READY</span><p id="eventDescription">Your team enters the first issue.</p></div>
+      <button class="btn btn-primary fight-btn" id="fightBtn">TURN THE PAGE <span>→</span></button>
+    </section>
+
+    <section class="result-view" id="resultView" hidden>
+      <p class="eyebrow" id="resultEyebrow">RUN COMPLETE</p>
+      <h2 id="resultTitle">GAME OVER</h2>
+      <p id="resultCopy"></p>
+      <div class="score-card"><span>FINAL SCORE</span><strong id="finalScore">000000</strong><small id="resultRecord"></small></div>
+      <div class="result-squad" id="resultSquad"></div>
+      <button class="btn btn-launch" id="againBtn">PLAY AGAIN <span>↻</span></button>
+    </section>
+  </main>
+
+  <dialog id="helpDialog">
+    <button class="modal-close" id="closeHelp" aria-label="Close">×</button>
+    <p class="eyebrow">HOW TO PLAY</p><h2>FIVE ICONS.<br>ONE MULTIVERSE.</h2>
+    <ol><li><b>Choose a universe.</b> Draft Marvel, DC, Invincible, The Boys, or mix everyone together.</li><li><b>Recruit five heroes.</b> Every character brings power, speed, and skill to your team.</li><li><b>Spend redraws.</b> Don't like a pull? You get three chances to change fate.</li><li><b>Defeat seven villains.</b> Each universe has its own escalating enemy campaign.</li></ol>
+    <p class="api-note">Marvel and DC use the open SuperHero API dataset. Invincible and The Boys use a curated roster with best-effort character thumbnails from Wikipedia/Wikimedia; graphic fallbacks keep every universe reliably playable.</p>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

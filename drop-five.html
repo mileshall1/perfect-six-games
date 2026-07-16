@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1510" />
+  <meta name="description" content="Draft a five-slot Fortnite loadout and chase a Victory Royale." />
+  <title>DROP FIVE — Fortnite Loadout Draft</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%230b1510%22/><text x=%2250%22 y=%2273%22 text-anchor=%22middle%22 font-size=%2270%22 fill=%22%239dff33%22>5</text></svg>" />
+  <link rel="stylesheet" href="drop-five.css" />
+  <style>[hidden]{display:none!important}.weapon-art span{font:900 110px var(--display);color:var(--rarity-color);filter:drop-shadow(0 15px 20px #000)}.weapon-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px}.weapon-stats b{border:1px solid var(--line);padding:6px 2px;text-align:center;font-size:7px;color:var(--ink)}.locker-slot>strong{width:58px;text-align:center;font:900 28px var(--display);color:var(--lime)}.weapon-card{display:flex;flex-direction:column;justify-content:center;align-items:center;padding-bottom:35px}.weapon-card>strong{font:900 70px var(--display);color:var(--lime)}.weapon-card small{font-size:6px;color:var(--muted)}.run-outfit>strong{font:italic 900 240px var(--display);color:transparent;-webkit-text-stroke:1px var(--lime)}.combat-actions{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:10px 0}.combat-actions button{min-height:105px;text-align:left;padding:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.combat-actions button:hover{border-color:var(--lime);transform:translateY(-3px)}.combat-actions small,.combat-actions b,.combat-actions span{display:block}.combat-actions small{font-size:6px;color:var(--muted)}.combat-actions b{font:900 16px var(--display);margin:7px 0}.combat-actions span{font-size:6px;color:var(--lime)}.mini-loadout strong{width:19%;font:900 55px var(--display);color:var(--lime)}@media(max-width:700px){.combat-actions{grid-template-columns:1fr}.combat-actions button{min-height:70px}.weapon-art span{font-size:70px}}</style>
+</head>
+<body>
+  <div class="grain"></div>
+  <header>
+    <a class="back" href="index.html">← ALL GAMES</a>
+    <a class="logo" href="drop-five.html">DROP<span>5</span></a>
+    <button id="restartGame" style="margin-left:auto;margin-right:22px;border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 12px;font:700 7px var(--mono);cursor:pointer">↻ RESTART</button>
+    <div class="record" style="margin-left:0"><small>BEST PLACEMENT</small><b id="bestScore">#100</b></div>
+  </header>
+
+  <main>
+    <section class="intro" id="introView">
+      <div class="intro-copy">
+        <p class="eyebrow">OG FORTNITE · CHAPTER 1 DRAFT</p>
+        <h1>FIVE SLOTS.<br><i>ONE WINNING LOADOUT.</i></h1>
+        <p>Choose an OG landing spot, draft five Chapter 1 items, and see where the loadout would place in a classic Battle Royale.</p>
+        <div class="rules"><span><b>1</b> OG POI</span><span><b>5</b> ITEM SLOTS</span><span><b>1</b> PLACEMENT</span></div>
+        <button class="primary" id="startBtn">BUILD MY LOADOUT <span>→</span></button>
+      </div>
+      <div class="intro-visual"><div class="drop-ring ring-one"></div><div class="drop-ring ring-two"></div><strong>5</strong><span>BUILD<br>YOUR<br>LOCKER</span></div>
+    </section>
+
+    <section class="draft" id="draftView" hidden>
+      <div class="draft-top">
+        <div><p class="eyebrow">PICK <span id="roundNumber">01</span> / 06</p><h1 id="roundTitle">CHOOSE YOUR LANDING SPOT</h1></div>
+        <div class="shuffle-count"><small>SHUFFLES</small><b id="shuffleCount">02</b></div>
+      </div>
+      <div class="progress" id="progress"></div>
+      <p class="round-prompt" id="roundPrompt">Pick one. The other two disappear.</p>
+      <div class="choice-grid" id="choices"><div class="loader">LOADING THE ITEM SHOP...</div></div>
+      <div class="draft-actions"><button class="shuffle" id="shuffleBtn">↻ SHUFFLE ALL THREE</button></div>
+      <div class="locker-strip" id="lockerStrip"></div>
+    </section>
+
+    <section class="drop" id="dropView" hidden>
+      <div class="drop-copy"><p class="eyebrow">LOADOUT COMPLETE</p><h1>READY TO DROP?</h1><p id="lockerSummary"></p></div>
+      <div class="loadout" id="loadout"></div>
+      <div class="loadout-stats"><div><small>FIREPOWER</small><b id="styleStat">0</b></div><div><small>RANGE</small><b id="rarityStat">0</b></div><div><small>SUSTAIN</small><b id="chemistryStat">0</b></div></div>
+      <button class="primary" id="dropBtn">DROP IN <span>↓</span></button>
+    </section>
+
+    <section class="run" id="runView" hidden>
+      <div class="run-head"><div><p class="eyebrow">STORM RUN</p><h1 id="zoneName">THE DROP</h1></div><div><small>SHIELD</small><b id="shield">100</b></div></div>
+      <div class="storm-map" style="height:330px"><div class="storm storm-a"></div><div class="storm storm-b"></div><div class="storm storm-c"></div><div class="player-marker">▼</div><div class="run-outfit" id="runOutfit"></div></div>
+      <div class="zone-track" id="zoneTrack"></div>
+      <div class="run-log" id="runLog"><b>BUS DOORS OPEN</b><span>Your loadout is ready.</span></div>
+      <div class="combat-actions" id="combatActions"></div>
+      <button class="primary" id="zoneBtn" hidden>CONTINUE <span>→</span></button>
+    </section>
+
+    <section class="results" id="resultsView" hidden>
+      <p class="eyebrow" id="resultEyebrow">LOADOUT ANALYSIS</p><h1 id="resultTitle">RESULT GENERATED</h1><p id="resultText"></p>
+      <div class="final-score"><small>PROJECTED PLACEMENT</small><b id="finalScore">TOP 10</b><span id="newRecord"></span></div>
+      <div class="mini-loadout" id="miniLoadout"></div>
+      <div class="result-actions"><button class="primary" id="againBtn">DRAFT AGAIN ↻</button><a href="index.html">ALL GAMES</a></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="drop-five.js"></script>
+</body>
+</html>
